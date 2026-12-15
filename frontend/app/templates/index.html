@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Todo — TP Microservices</title>
+<style>
+body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+ul { padding: 0; list-style: none; }
+li { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.done { text-decoration: line-through; color: #888; }
+.error { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Mes tâches</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('add') }}">
+<input name="title" placeholder="Nouvelle tâche" required>
+<button>Ajouter</button>
+</form>
+<ul>
+{% for t in todos %}
+<li>
+    <form method="post" action="{{ url_for('toggle', todo_id=t.id) }}">
+<button>{{ 'Rouvrir' if t.done else 'Terminer' }}</button>
+</form>
+<span class="{{ 'done' if t.done else '' }}">{{ t.title }}</span>
+<form method="post" action="{{ url_for('delete_todo', todo_id=t.id)
+}}">
+<button>Supprimer</button>
+</form>
+</li>
+{% else %}
+<li>Aucune tâche pour l'instant.</li>
+{% endfor %}
+</ul>
+</body>
+</html>
